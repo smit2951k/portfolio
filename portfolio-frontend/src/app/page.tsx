@@ -13,9 +13,9 @@ const chapters = [
 ] as const;
 
 const projects = [
-  { n:'01 / 03', name:'Multi-Threat', category:'Security platform', year:'2026', description:'An independently built security-focused web experience. A focused interface for presenting complex threat information with clarity.', stack:['Next.js','React','UI Engineering'], href:'https://multi-threat.vercel.app', code:'MT', color:'mint', status:'INDEPENDENT BUILD' },
-  { n:'02 / 03', name:'SmartCafe', category:'Hospitality web app', year:'2026', description:'A café concept exploring customer ordering, table-based journeys and an administration experience.', stack:['Web App','Firebase','Product UI'], href:'https://smartcafe-5t19qedh1-smit2951ks-projects.vercel.app/', code:'SC', color:'ochre', status:'PRODUCT EXPERIMENT' },
-  { n:'03 / 03', name:'Personal portfolio', category:'Personal digital space', year:'2026', description:'An evolving home for selected builds, experiments and the craft of making thoughtful experiences for the web.', stack:['Next.js','Frontend','Interaction'], href:'https://smit-khaki.vercel.app', code:'CS', color:'blue', status:'PERSONAL PROJECT' },
+  { n:'01 / 03', name:'Multi-Threat', category:'Security platform', year:'2026', description:'An independently built security-focused web experience. A focused interface for presenting complex threat information with clarity.', caseStudy:{focus:'A security-focused product experience built independently from concept through frontend implementation.',approach:'Structured the interface around clear information hierarchy and a focused, readable presentation of threat-related content.',learning:'Owning the build strengthened end-to-end frontend problem solving, iteration and product thinking.'}, stack:['Next.js','React','UI Engineering'], href:'https://multi-threat.vercel.app', code:'MT', color:'mint', status:'INDEPENDENT BUILD' },
+  { n:'02 / 03', name:'SmartCafe', category:'Hospitality web app', year:'2026', description:'A café concept exploring customer ordering, table-based journeys and an administration experience.', caseStudy:{focus:'Explore a hospitality flow that connects customer ordering with table-based journeys and an admin experience.',approach:'Developed the web experience around the customer and admin sides, using Firebase as part of the application stack.',learning:'The project surfaced practical lessons around authentication, deployment configuration and keeping customer journeys simple.'}, stack:['Web App','Firebase','Product UI'], href:'https://smartcafe-5t19qedh1-smit2951ks-projects.vercel.app/', code:'SC', color:'ochre', status:'PRODUCT EXPERIMENT' },
+  { n:'03 / 03', name:'Personal portfolio', category:'Personal digital space', year:'2026', description:'An evolving home for selected builds, experiments and the craft of making thoughtful experiences for the web.', caseStudy:{focus:'Create a personal platform to present selected projects, skills and an evolving developer identity.',approach:'Use a chapter-based editorial layout, responsive composition and interaction-led presentation to give each project its own space.',learning:'The portfolio is an ongoing exercise in balancing visual direction, performance, accessibility and maintainable frontend code.'}, stack:['Next.js','Frontend','Interaction'], href:'https://smit-khaki.vercel.app', code:'CS', color:'blue', status:'PERSONAL PROJECT' },
 ];
 
 const marks = [
@@ -32,7 +32,7 @@ function ProjectSlide({p}:{p:typeof projects[number]}) {
     </a>
     <div className="project-description">
       <div className="project-meta"><span>{p.n}</span><span>{p.category}</span></div>
-      <h3>{p.name}</h3><p>{p.description}</p>
+      <h3>{p.name}</h3><p>{p.description}</p><details className="case-study"><summary>EXPLORE CASE STUDY <span>＋</span></summary><div><small>PROJECT FOCUS</small><p>{p.caseStudy.focus}</p><small>APPROACH</small><p>{p.caseStudy.approach}</p><small>WHAT I LEARNED</small><p>{p.caseStudy.learning}</p></div></details>
       <ul>{p.stack.map(x=><li key={x}>{x}</li>)}</ul>
       <a className="under-link" href={p.href} target="_blank" rel="noreferrer">VIEW LIVE PROJECT <span>↗</span></a>
     </div>
