@@ -1,6 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
 
 const chapters = [
   ['intro','01','Introduction'],['logos','02','Logos & marks'],['branding','03','Visual identity'],
@@ -20,7 +24,7 @@ const marks = [
 ];
 
 function ProjectSlide({p}:{p:typeof projects[number]}) {
-  return <article className="project-slide">
+  return <motion.article className="project-slide" initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}>
     <a href={p.href} target="_blank" rel="noreferrer" className={'project-visual visual-'+p.color} aria-label={'Open '+p.name}>
       <div className="visual-top"><span>SELECTED BUILD / {p.n}</span><span>{p.status}</span></div>
       <div className="browser-frame"><div className="browser-bar"><i/><i/><i/><span>{p.name.toLowerCase().replaceAll(' ','-')}.app</span></div><div className="browser-content"><small>CHAUHAN SMIT / DIGITAL WORK</small><strong>{p.code}</strong><b>{p.name}</b><span>DESIGN · DEVELOP · REFINE</span></div></div>
@@ -47,14 +51,38 @@ export default function Home() {
   const shirts=['FORM / 01','FORM / 02','FORM / 03','FORM / 04'];
 
   useEffect(()=>{
+    gsap.registerPlugin(ScrollTrigger);
     const tick=()=>setClock(new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()));
     tick();const timer=window.setInterval(tick,30000);
-    const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){setActive(e.target.id);e.target.classList.add('seen');}}),{threshold:.25});
-    document.querySelectorAll('.chapter').forEach(el=>observer.observe(el));
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lenis:Lenis|undefined;
+    let raf:(time:number)=>void;
+    if(!reduced){
+      lenis=new Lenis({lerp:0.085,smoothWheel:true, wheelMultiplier:0.9});
+      lenis.on('scroll',ScrollTrigger.update);
+      raf=(time)=>lenis?.raf(time*1000);
+      gsap.ticker.add(raf);
+      gsap.ticker.lagSmoothing(0);
+    }
+    const triggers:ScrollTrigger[]=[];
+    document.querySelectorAll<HTMLElement>('.chapter').forEach((el)=>{
+      const id=el.id;
+      const reveal=el.querySelectorAll('.chapter-head,.hero-main,.chapter-sub,.brand-intro,.work-lead,.social-intro,.packaging-grid,.street-head,.contact-main');
+      const trigger=ScrollTrigger.create({
+        trigger:el,start:'top 78%',once:true,
+        onEnter:()=>{
+          el.classList.add('seen');
+          if(id)setActive(id);
+          if(!reduced && reveal.length)gsap.fromTo(reveal,{autoAlpha:0,y:34},{autoAlpha:1,y:0,duration:1.05,stagger:0.09,ease:'power3.out',clearProps:'transform'});
+        },
+        onEnterBack:()=>{if(id)setActive(id);}
+      });
+      triggers.push(trigger);
+    });
     const progress=document.querySelector('.reading-line span') as HTMLElement | null;
     const updateProgress=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;const amount=max>0?window.scrollY/max:0;if(progress)progress.style.transform=`scaleX(${amount})`;};
     window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
-    return()=>{window.clearInterval(timer);observer.disconnect();window.removeEventListener('scroll',updateProgress);};
+    return()=>{window.clearInterval(timer);window.removeEventListener('scroll',updateProgress);triggers.forEach(t=>t.kill());lenis?.destroy();if(raf)gsap.ticker.remove(raf);};
   },[]);
   const go=(id:string)=>{setMenuOpen(false);document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
   const startDrag=(e:React.PointerEvent<HTMLDivElement>)=>{const el=e.currentTarget;drag.current={down:true,x:e.clientX,left:el.scrollLeft};el.classList.add('dragging');el.setPointerCapture(e.pointerId);};
@@ -78,7 +106,7 @@ export default function Home() {
 
     <section className="intro-note" id="about"><div className="section-kicker"><span>01 / A LITTLE ABOUT ME</span><span>THE PERSON BEHIND THE PIXELS</span></div><div className="intro-grid"><h2>Curious mind.<br/><em>Practical maker.</em></h2><div><p className="intro-lead">I’m a Diploma in Information Technology student focused on web development and building useful products for the web.</p><p>I enjoy working across frontend interfaces, product ideas and the technical details that bring them together. I’m currently looking for internship opportunities where I can learn, contribute and grow through real-world work.</p><div className="facts"><div><small>BASED IN</small><b>Bardoli, Gujarat, India</b></div><div><small>FOCUS</small><b>Web & Full-stack Development</b></div><div><small>EDUCATION</small><b>Diploma in Information Technology</b></div></div></div></div><div className="skills"><span>TOOLS I WORK WITH</span><p>JavaScript · React · Next.js · HTML · CSS · Python · Java · SQL · Git · Tailwind CSS</p></div></section>
 
-    <section className="chapter logos" id="logos"><div className="chapter-head"><div><span>CHAPTER 02 / 08</span><span>PORTFOLIO OF CHAUHAN SMIT</span></div><span>IDENTITY / TYPE / FORM</span></div><h2>LOGOS <em>& MARKS</em></h2><div className="chapter-sub"><p>Small marks. Clear ideas.<br/>A visual playground for identity and form.</p><span>PERSONAL STUDIES ✳ 2026</span></div><div className="mark-grid">{marks.map((m,i)=><article key={m[0]} className={'mark-card mark-'+i}><div className="mark-art"><strong>{m[0]}</strong><span>CS / VISUAL STUDY</span></div><div className="mark-caption"><span>{m[1]}</span><b>{m[2]}</b></div></article>)}</div></section>
+    <div className="motion-marquee" aria-label="Design and development"><div className="motion-marquee-track"><span>DESIGN WITH INTENT ✳ BUILD WITH PURPOSE ✳ MAKE THE WEB FEEL ALIVE ✳ </span><span aria-hidden="true">DESIGN WITH INTENT ✳ BUILD WITH PURPOSE ✳ MAKE THE WEB FEEL ALIVE ✳ </span></div></div>\n\n    <section className="chapter logos" id="logos"><div className="chapter-head"><div><span>CHAPTER 02 / 08</span><span>PORTFOLIO OF CHAUHAN SMIT</span></div><span>IDENTITY / TYPE / FORM</span></div><h2>LOGOS <em>& MARKS</em></h2><div className="chapter-sub"><p>Small marks. Clear ideas.<br/>A visual playground for identity and form.</p><span>PERSONAL STUDIES ✳ 2026</span></div><div className="mark-grid">{marks.map((m,i)=><article key={m[0]} className={'mark-card mark-'+i}><div className="mark-art"><strong>{m[0]}</strong><span>CS / VISUAL STUDY</span></div><div className="mark-caption"><span>{m[1]}</span><b>{m[2]}</b></div></article>)}</div></section>
 
     <section className="chapter branding" id="branding"><div className="chapter-head"><div><span>CHAPTER 03 / 08</span><span>PORTFOLIO OF CHAUHAN SMIT</span></div><span>VISUAL IDENTITY / CONCEPT STUDIES</span></div><div className="brand-intro"><span className="overline">A VISUAL LANGUAGE OF MY OWN</span><h2>Less noise.<br/><em>More meaning.</em></h2><p>Exploring how typography, colour, shape and consistency can turn a simple idea into a recognisable visual world.</p></div><div className="brand-board"><div className="brand-primary"><span>01 / PRIMARY MARK</span><strong>CS<span>®</span></strong><small>CHAUHAN SMIT — DIGITAL CRAFT</small></div><div className="brand-secondary"><span>02 / TYPE & TONE</span><strong>MAKE<br/>IT <em>MATTER.</em></strong><small>CLARITY / CURIOSITY / CRAFT</small></div><div className="brand-palette"><span>03 / COLOUR SYSTEM</span><div><i/><i/><i/><i/><i/></div><small>CHARCOAL · SAGE · PAPER · INK · STONE</small></div></div><p className="concept-note">INDEPENDENT VISUAL EXPLORATION — NOT CLIENT COMMISSIONS</p></section>
 
