@@ -70,6 +70,21 @@ export default function Home() {
     if(!reduced){
       // A slow, editorial camera move gives the opening its cinematic depth.
       gsap.to('.hero-art',{yPercent:26,rotate:13,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+      // Editorial reveal choreography: stagger visual systems as each chapter enters.
+      gsap.utils.toArray<HTMLElement>('.mark-card,.social-poster,.brand-board>div').forEach((card)=>{
+        const tween=gsap.fromTo(card,{y:58,rotateX:7,autoAlpha:0,scale:.96},{y:0,rotateX:0,autoAlpha:1,scale:1,duration:1.05,ease:'power3.out',scrollTrigger:{trigger:card,start:'top 92%',toggleActions:'play none none reverse'}});
+        if(tween.scrollTrigger)triggers.push(tween.scrollTrigger);
+      });
+      gsap.utils.toArray<HTMLElement>('.project-slide').forEach((slide)=>{
+        const visual=slide.querySelector('.project-visual');
+        const copy=slide.querySelector('.project-description');
+        if(visual){const tween=gsap.fromTo(visual,{clipPath:'inset(12% 8% 12% 8%)',scale:.92},{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:1.3,ease:'power4.out',scrollTrigger:{trigger:slide,start:'top 82%'}});if(tween.scrollTrigger)triggers.push(tween.scrollTrigger);}
+        if(copy){const tween=gsap.fromTo(copy,{y:42,autoAlpha:0},{y:0,autoAlpha:1,duration:1,ease:'power3.out',scrollTrigger:{trigger:slide,start:'top 78%'}});if(tween.scrollTrigger)triggers.push(tween.scrollTrigger);}
+      });
+      gsap.fromTo('.hero-main .overline',{y:18,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,delay:.15,ease:'power3.out'});
+      gsap.fromTo('.hero h1',{y:70,autoAlpha:0,filter:'blur(12px)'},{y:0,autoAlpha:1,filter:'blur(0px)',duration:1.35,delay:.25,ease:'power4.out'});
+      gsap.fromTo('.hero-intro',{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:1,delay:.55,ease:'power3.out'});
+      gsap.to('.hero-ring',{rotate:335,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1.5}});
       const headings=gsap.utils.toArray<HTMLElement>('.chapter h2');
       headings.forEach((heading)=>{
         const tween=gsap.fromTo(heading,{clipPath:'inset(0 0 100% 0)',y:48},{clipPath:'inset(0 0 0% 0)',y:0,duration:1.25,ease:'power4.out',scrollTrigger:{trigger:heading,start:'top 88%',toggleActions:'play none none reverse'}});
