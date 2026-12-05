@@ -41,6 +41,7 @@ function ProjectSlide({p}:{p:typeof projects[number]}) {
 
 export default function Home() {
   const [active,setActive]=useState('intro');
+  const [introLoading,setIntroLoading]=useState(true);
   const [menuOpen,setMenuOpen]=useState(false);
   const [clock,setClock]=useState('');
   const [currentMark,setCurrentMark]=useState(0);
@@ -65,6 +66,46 @@ export default function Home() {
       gsap.ticker.lagSmoothing(0);
     }
     const triggers:ScrollTrigger[]=[];
+    const introTimer=window.setTimeout(()=>setIntroLoading(false),1550);
+    if(!reduced){
+      // A slow, editorial camera move gives the opening its cinematic depth.
+      gsap.to('.hero-art',{yPercent:26,rotate:13,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+      const headings=gsap.utils.toArray<HTMLElement>('.chapter h2');
+      headings.forEach((heading)=>{
+        const tween=gsap.fromTo(heading,{clipPath:'inset(0 0 100% 0)',y:48},{clipPath:'inset(0 0 0% 0)',y:0,duration:1.25,ease:'power4.out',scrollTrigger:{trigger:heading,start:'top 88%',toggleActions:'play none none reverse'}});
+        if(tween.scrollTrigger)triggers.push(tween.scrollTrigger);
+      });
+      const depthLayers=gsap.utils.toArray<HTMLElement>('.hero-disc,.poster-orb,.jar,.tee');
+      depthLayers.forEach((layer,i)=>{
+        const tween=gsap.to(layer,{y:i%2===0?-34:26,rotate:i%2===0?8:-5,ease:'none',scrollTrigger:{trigger:layer.closest('.chapter')||layer,start:'top bottom',end:'bottom top',scrub:1.4}});
+        if(tween.scrollTrigger)triggers.push(tween.scrollTrigger);
+      });
+      // Fine-pointer tilt is intentionally disabled on touch devices.
+      if(window.matchMedia('(pointer:fine)').matches){
+        const tiltTargets=Array.from(document.querySelectorAll<HTMLElement>('.project-visual,.mark-card,.social-poster,.brand-board>div'));
+        const cleanups=tiltTargets.map((target)=>{
+          const move=(event:PointerEvent)=>{
+            const rect=target.getBoundingClientRect();
+            const x=(event.clientX-rect.left)/rect.width-.5;
+            const y=(event.clientY-rect.top)/rect.height-.5;
+            gsap.to(target,{rotateY:x*9,rotateX:-y*8,transformPerspective:900,transformOrigin:'center',duration:.45,ease:'power2.out',overwrite:true});
+            target.style.setProperty('--shine-x',`${(x+.5)*100}%`);
+            target.style.setProperty('--shine-y',`${(y+.5)*100}%`);
+          };
+          const leave=()=>gsap.to(target,{rotateX:0,rotateY:0,duration:.7,ease:'elastic.out(1,.55)',overwrite:true});
+          target.addEventListener('pointermove',move);
+          target.addEventListener('pointerleave',leave);
+          return ()=>{target.removeEventListener('pointermove',move);target.removeEventListener('pointerleave',leave);};
+        });
+        (window as Window & {__portfolioTiltCleanup?:()=>void}).__portfolioTiltCleanup=()=>cleanups.forEach(fn=>fn());
+      }
+      const pointerMove=(event:PointerEvent)=>{
+        document.documentElement.style.setProperty('--cursor-x',event.clientX+'px');
+        document.documentElement.style.setProperty('--cursor-y',event.clientY+'px');
+      };
+      window.addEventListener('pointermove',pointerMove,{passive:true});
+      (window as Window & {__portfolioPointerCleanup?:()=>void}).__portfolioPointerCleanup=()=>window.removeEventListener('pointermove',pointerMove);
+    }
     document.querySelectorAll<HTMLElement>('.chapter').forEach((el)=>{
       const id=el.id;
       const reveal=el.querySelectorAll('.chapter-head,.hero-main,.chapter-sub,.brand-intro,.work-lead,.social-intro,.packaging-grid,.street-head,.contact-main');
@@ -82,7 +123,7 @@ export default function Home() {
     const progress=document.querySelector('.reading-line span') as HTMLElement | null;
     const updateProgress=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;const amount=max>0?window.scrollY/max:0;if(progress)progress.style.transform=`scaleX(${amount})`;};
     window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
-    return()=>{window.clearInterval(timer);window.removeEventListener('scroll',updateProgress);triggers.forEach(t=>t.kill());lenis?.destroy();if(raf)gsap.ticker.remove(raf);};
+    return()=>{window.clearTimeout(introTimer);window.clearInterval(timer);window.removeEventListener('scroll',updateProgress);triggers.forEach(t=>t.kill());(window as Window & {__portfolioTiltCleanup?:()=>void}).__portfolioTiltCleanup?.();(window as Window & {__portfolioPointerCleanup?:()=>void}).__portfolioPointerCleanup?.();lenis?.destroy();if(raf)gsap.ticker.remove(raf);};
   },[]);
   const go=(id:string)=>{setMenuOpen(false);document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
   const startDrag=(e:React.PointerEvent<HTMLDivElement>)=>{const el=e.currentTarget;drag.current={down:true,x:e.clientX,left:el.scrollLeft};el.classList.add('dragging');el.setPointerCapture(e.pointerId);};
@@ -91,6 +132,7 @@ export default function Home() {
   const scrollMark=(dir:number)=>{const el=markGallery.current;if(el)el.scrollBy({left:dir*el.clientWidth*.72,behavior:'smooth'});};
 
   return <main>
+    {introLoading&&<div className="cinematic-loader" aria-hidden="true"><div className="loader-mark">CS<span>®</span></div><div className="loader-bottom"><span>CHAUHAN SMIT / DIGITAL PORTFOLIO</span><span>LOADING EXPERIENCE</span></div><div className="loader-line"><i/></div></div>}
     <a className="skip" href="#about">SKIP TO CONTENT</a>
     <div className="reading-line" aria-hidden="true"><span/></div>
     <header className="topbar"><button className="brand" onClick={()=>go('intro')}>CS<span>®</span></button><span className="availability"><i/> OPEN TO INTERNSHIPS & OPPORTUNITIES</span><div className="top-actions"><time>{clock||'--:--'} IST</time><button onClick={()=>setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>{menuOpen?'CLOSE −':'MENU +'}</button></div></header>
