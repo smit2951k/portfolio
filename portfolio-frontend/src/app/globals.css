@@ -59,3 +59,45 @@
 @keyframes poster-glow{50%{filter:saturate(1.15) brightness(1.06)}}
 @media(max-width:650px){.chapter:before{inset:7px}.social-poster:nth-child(2),.social-poster:nth-child(3){transform:none}.social-poster:hover{transform:none}.chapter:not(.seen) .chapter-head,.chapter:not(.seen) .hero-main,.chapter:not(.seen) .chapter-sub,.chapter:not(.seen) .brand-intro,.chapter:not(.seen) .work-lead,.chapter:not(.seen) .social-intro,.chapter:not(.seen) .packaging-grid,.chapter:not(.seen) .street-head,.chapter:not(.seen) .contact-main{transform:translateY(14px)}}
 @media(prefers-reduced-motion:reduce){.chapter:not(.seen) .chapter-head,.chapter:not(.seen) .hero-main,.chapter:not(.seen) .chapter-sub,.chapter:not(.seen) .brand-intro,.chapter:not(.seen) .work-lead,.chapter:not(.seen) .social-intro,.chapter:not(.seen) .packaging-grid,.chapter:not(.seen) .street-head,.chapter:not(.seen) .contact-main{opacity:1;transform:none}.mark-card,.social-poster,.jar,.tee,.poster-orb,.poster-shape,.hero-ring{animation:none!important}}
+
+
+/* CINEMATIC CHARCOAL / SAGE ART DIRECTION */
+:root{--paper:#11140f;--ink:#eceee5;--muted:#a0a596;--line:#e9eee126;--sage:#a5b49a}
+html,body{background:#11140f;color:#eceee5}
+.topbar,.hero,.intro-note,.logos,.branding,.web-work,.social,.packaging,.contact{background:#11140f!important;color:#eceee5!important}
+.topbar{border-color:#ffffff24}
+.brand,.top-actions button,.overlay-menu{color:#eceee5}
+.availability,.hero-top,.hero-bottom,.chapter-head,.section-kicker,.overline,.gallery-footer,.project-meta{color:#a7ad9e}
+.hero h1 em,.intro-grid h2 em,.logos h2 em,.brand-intro h2 em,.web-work>h2 em,.social>h2 em,.packaging h2 em,.contact h2 em{color:#a5b49a}
+.intro-grid>div>p,.intro-lead,.brand-intro>p,.work-lead p,.social-intro p,.packaging-grid>div:first-child>p{color:#b6bcaf}
+.facts div{border-color:#ffffff24}.facts small,.facts b,.skills span,.skills p{color:#b3b9ac}
+.mark-card{background:#1b2119;border-color:#ffffff24;color:#eceee5}
+.mark-caption{border-color:#ffffff24}.mark-caption span{color:#a8ae9f}
+.brand-board>div{background:#1c211a;color:#eceee5;border-color:#ffffff25}
+.brand-primary{background:linear-gradient(145deg,#20291e,#121610)!important}
+.brand-secondary{background:#a5b49a!important;color:#182017!important}
+.brand-palette{background:#1b2019!important}
+.brand-palette i:nth-child(1){background:#11140f}.brand-palette i:nth-child(2){background:#a5b49a}.brand-palette i:nth-child(3){background:#d8dccf}.brand-palette i:nth-child(4){background:#68745e}.brand-palette i:nth-child(5){background:#424a3c}
+.concept-note{color:#969e8d}
+.project-description p{color:#b6bcaf}.project-description li{border-color:#ffffff30;color:#d4d8ce}
+.project-meta{color:#a7ad9e}.under-link{border-color:#a5b49a}
+.social{background:#151a14!important}
+.social-poster{box-shadow:0 18px 50px #0005}
+.poster-a{background:#a5b49a}.poster-b{background:#252c23}.poster-c{background:#c4b99f}
+.packaging{background:#11140f!important}
+.package-stage{background:radial-gradient(ellipse,#35402f88,transparent 68%)}
+.pack-details{color:#a7ad9e}
+.contact{background:#171d15!important}
+.contact-strip,.footer-links{border-color:#ffffff30;color:#aeb5a5}
+.footer-links a:hover,.footer-links button:hover{color:#f0f2e9}
+.chapter-nav button span{background:#a5b49a88}.chapter-nav button.active span{background:#b9c8ad}
+.overlay-menu{background:#11140f;color:#eceee5;border-bottom:1px solid #ffffff30}
+.reading-line{background:#ffffff15}.reading-line span{background:#a5b49a}
+.chapter:before{opacity:.13}.chapter:after{opacity:.07;mix-blend-mode:screen}
+.motion-marquee{overflow:hidden;border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff26;background:#1a2118;color:#c4d0b9;padding:17px 0;white-space:nowrap}
+.motion-marquee-track{display:flex;width:max-content;animation:marquee-run 32s linear infinite}
+.motion-marquee-track span{font:10px var(--mono);letter-spacing:.18em;padding-right:30px}
+@keyframes marquee-run{to{transform:translateX(-50%)}}
+@media(hover:hover){.contact-cta,.under-link,.footer-links a{transition:color .25s,border-color .25s,transform .25s}.contact-cta:hover,.under-link:hover{color:#c6d4bb;transform:translateY(-3px)}}
+@media(max-width:650px){.motion-marquee{padding:13px 0}.motion-marquee-track span{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.motion-marquee-track{animation:none}.motion-marquee-track span:nth-child(2){display:none}}
