@@ -1,26 +1,180 @@
 'use client';
-import { useEffect, useState } from 'react';
+
+import { useEffect, useRef, useState } from 'react';
+
 const projects = [
- {number:'01',name:'MULTI-THREAT',type:'Security platform · Next.js',year:'2026',description:'A threat-focused web experience designed and built independently, with a clear interface for presenting security information.',href:'https://multi-threat.vercel.app',tone:'mint',mark:'MT',tags:['Next.js','React','UI Engineering']},
- {number:'02',name:'SMARTCAFE',type:'Hospitality experience · Web app',year:'2026',description:'A digital café experience exploring customer ordering, table-based flows, and an administration interface.',href:'https://smartcafe-5t19qedh1-smit2951ks-projects.vercel.app/',tone:'sand',mark:'SC',tags:['Web App','Firebase','Product UI']},
- {number:'03',name:'PORTFOLIO',type:'Personal portfolio · Web',year:'2026',description:'An evolving digital home for experiments, selected work, and the things I am learning to build.',href:'https://smit-khaki.vercel.app',tone:'blue',mark:'CS',tags:['Frontend','Interaction','Design']}
+  { number: '01', name: 'MULTI-THREAT', type: 'Security platform', year: '2026', description: 'An independently built security-focused web experience. Designed around clarity, structure and making complex information easier to navigate.', href: 'https://multi-threat.vercel.app', stack: ['Next.js', 'React', 'UI Engineering'], tone: 'mint', mark: 'MT', detail: 'INDEPENDENT BUILD' },
+  { number: '02', name: 'SMARTCAFE', type: 'Hospitality web experience', year: '2026', description: 'A digital café concept exploring customer ordering, table-based journeys and an administration experience.', href: 'https://smartcafe-5t19qedh1-smit2951ks-projects.vercel.app/', stack: ['Web App', 'Firebase', 'Product UI'], tone: 'sand', mark: 'SC', detail: 'PRODUCT EXPERIMENT' },
+  { number: '03', name: 'PORTFOLIO', type: 'Personal digital space', year: '2026', description: 'An evolving home for selected builds, experiments and the craft of making thoughtful experiences for the web.', href: 'https://smit-khaki.vercel.app', stack: ['Frontend', 'Interaction', 'Design'], tone: 'blue', mark: 'CS', detail: 'PERSONAL PROJECT' },
 ];
-const skills=['JavaScript','React','Next.js','HTML & CSS','Python','Java','SQL','Git','Tailwind CSS'];
-export default function Home(){
- const [active,setActive]=useState('intro'),[menuOpen,setMenuOpen]=useState(false),[clock,setClock]=useState('');
- useEffect(()=>{const update=()=>setClock(new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()));update();const timer=window.setInterval(update,30000);const nodes=Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');const id=entry.target.closest<HTMLElement>('[data-chapter]')?.dataset.chapter;if(id)setActive(id);}}),{threshold:.18});nodes.forEach(n=>observer.observe(n));return()=>{window.clearInterval(timer);observer.disconnect();};},[]);
- const goTo=(id:string)=>{setMenuOpen(false);document.getElementById(id)?.scrollIntoView({behavior:'smooth'});};
- const chapters=[['intro','01'],['about','02'],['work','03'],['approach','04'],['contact','05']];
- return <main><div className="grain" aria-hidden="true"/>
- <header className="site-header"><a className="wordmark" href="#intro" onClick={e=>{e.preventDefault();goTo('intro');}}>CS<span>®</span></a><div className="header-center"><i className="status-dot"/> AVAILABLE FOR INTERNSHIPS & SELECT PROJECTS</div><div className="header-right"><span className="local-time">{clock||'— —'}</span><button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?'CLOSE −':'MENU +'}</button></div></header>
- <nav className={'menu-panel '+(menuOpen?'menu-panel--open':'')} aria-hidden={!menuOpen}>{[['01','Introduction','intro'],['02','About','about'],['03','Selected work','work'],['04','Approach','approach'],['05','Contact','contact']].map(([n,label,id])=><button key={id} onClick={()=>goTo(id)}><span>{n}</span>{label}<i>↗</i></button>)}</nav>
- <aside className="chapter-rail">{chapters.map(([id,n])=><button key={id} className={active===id?'rail-active':''} onClick={()=>goTo(id)}><span>{n}</span></button>)}</aside>
- <section className="hero chapter" id="intro" data-chapter="intro"><div className="hero-meta"><span>INDEPENDENT DEVELOPER</span><span>BASED IN BARDOLI, INDIA</span></div><div className="hero-title-wrap"><p className="eyebrow reveal" data-reveal>DESIGN MINDED. CODE DRIVEN.</p><h1 className="hero-title"><span className="title-line">CHA U HAN</span><span className="title-line title-line--second">SMIT<span className="title-period">.</span></span></h1><div className="hero-bottom reveal" data-reveal><p>I build thoughtful digital experiences<br/>with curiosity, precision and purpose.</p><button className="round-link" onClick={()=>goTo('work')}>↓</button><span className="scroll-note">SCROLL TO EXPLORE<br/>THE PORTFOLIO</span></div></div><div className="hero-index"><span>PORTFOLIO</span><span>2026 — 2027</span></div><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><div className="hero-crosshair">✳</div></section>
- <section className="intro-strip"><span className="strip-label">A LITTLE ABOUT MY WORK</span><p>Curious by nature. <em>Developer by practice.</em> I turn ideas into useful, considered experiences for the web.</p><span className="strip-index">SCROLL — 01 / 05</span></section>
- <section className="about chapter section-pad" id="about" data-chapter="about"><div className="section-top"><span className="chapter-label">CHAPTER 02 / THE PERSON</span><span className="section-coord">21°07′ N — 73°06′ E</span></div><div className="about-grid"><div className="about-heading" data-reveal><p className="eyebrow">HELLO, I'M SMIT</p><h2>Building<br/>the <em>next</em><br/>version.</h2></div><div className="about-copy" data-reveal><p className="large-copy">I’m a web developer and Diploma in Information Technology student who enjoys turning complex ideas into simple, engaging digital experiences.</p><p>My work sits at the intersection of frontend development, interface design and experimentation. I like understanding how things work, learning new tools, and making the details feel right.</p><div className="about-facts"><div><span>01 / CURRENTLY</span><b>Diploma in Information Technology</b></div><div><span>02 / FOCUS</span><b>Frontend & Full-stack Development</b></div><div><span>03 / LOCATION</span><b>Bardoli, Gujarat, India</b></div></div></div></div><div className="skills-block" data-reveal><div className="skills-heading"><span className="eyebrow">TOOLS I WORK WITH</span><span>LEARNING NEVER STOPS ↗</span></div><div className="skill-list">{skills.map((s,i)=><span key={s}><small>{'0'+(i+1)}</small>{s}</span>)}</div></div></section>
- <section className="work chapter section-pad" id="work" data-chapter="work"><div className="section-top"><span className="chapter-label">CHAPTER 03 / SELECTED WORK</span><span className="section-coord">A FEW THINGS I'VE MADE</span></div><div className="work-heading" data-reveal><h2>Selected<br/><em>work</em><span className="work-count">(03)</span></h2><p>Experiments, personal builds<br/>and projects made with intent.</p></div><div className="project-list">{projects.map(p=><article className="project-card" key={p.number} data-reveal><a className="project-visual-link" href={p.href} target="_blank" rel="noreferrer"><div className={'project-visual project-visual--'+p.tone}><span className="visual-top">SELECTED PROJECT / {p.number}</span><span className="visual-mark">{p.mark}</span><span className="visual-open">↗</span><span className="visual-bottom">INDEPENDENT WORK — {p.year}</span><div className="visual-shape"/></div></a><div className="project-info"><div><span className="project-number">{p.number} / {p.year}</span><h3>{p.name}</h3><p>{p.description}</p><div className="tag-list">{p.tags.map(t=><span key={t}>{t}</span>)}</div></div><div className="project-type">{p.type}<a href={p.href} target="_blank" rel="noreferrer">VIEW PROJECT ↗</a></div></div></article>)}</div></section>
- <section className="statement"><p data-reveal>GOOD WORK IS A MIX OF<br/><em>CURIOUS THINKING</em> AND<br/>CAREFUL EXECUTION<span>✳</span></p></section>
- <section className="approach chapter section-pad" id="approach" data-chapter="approach"><div className="section-top"><span className="chapter-label">CHAPTER 04 / THE APPROACH</span><span className="section-coord">HOW I LIKE TO WORK</span></div><div className="approach-grid"><h2 data-reveal>Make it<br/><em>matter.</em></h2><div className="approach-list" data-reveal><div><span>01</span><section><h3>Understand first</h3><p>Start with the problem, the people, and what a successful outcome should feel like.</p></section></div><div><span>02</span><section><h3>Design with intent</h3><p>Give every element a reason to exist. Make the experience clear, considered and accessible.</p></section></div><div><span>03</span><section><h3>Build & refine</h3><p>Write maintainable code, test the details, and keep improving until the experience feels right.</p></section></div></div></div></section>
- <footer className="contact chapter" id="contact" data-chapter="contact"><div className="section-top"><span className="chapter-label">CHAPTER 05 / SAY HELLO</span><span className="section-coord">THE NEXT THING STARTS HERE</span></div><p className="eyebrow" data-reveal>HAVE AN IDEA OR AN OPPORTUNITY?</p><h2 data-reveal>LET'S MAKE<br/><em>IT HAPPEN.</em></h2><a className="contact-email" href="https://www.linkedin.com/in/smit-chauhan-812929428" target="_blank" rel="noreferrer">CONNECT ON LINKEDIN <span>↗</span></a><div className="footer-bottom"><a href="https://www.linkedin.com/in/smit-chauhan-812929428" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="https://github.com/smit2951k" target="_blank" rel="noreferrer">GITHUB ↗</a><span>DESIGNED & BUILT BY CHAUHAN SMIT</span><a href="#intro" onClick={e=>{e.preventDefault();goTo('intro');}}>BACK TO TOP ↑</a></div></footer>
- </main>;
+
+const skills = ['JavaScript', 'React', 'Next.js', 'HTML & CSS', 'Python', 'Java', 'SQL', 'Git', 'Tailwind CSS'];
+const chapters = [
+  ['intro', '01', 'The beginning'], ['about', '02', 'The person'], ['identity', '03', 'Visual language'],
+  ['work', '04', 'Digital experiences'], ['social', '05', 'Experiments'], ['approach', '06', 'The process'], ['contact', '07', 'The next chapter'],
+];
+
+function ProjectCard({ project }: { project: typeof projects[number] }) {
+  return <article className="project-card">
+    <a className="project-art-link" href={project.href} target="_blank" rel="noreferrer" aria-label={'Open ' + project.name}>
+      <div className={'project-art art-' + project.tone}>
+        <span className="art-kicker">SELECTED WORK / {project.number}</span>
+        <span className="art-index">{project.detail}</span>
+        <div className="art-orb"><div className="art-orb-inner" /></div>
+        <span className="art-monogram">{project.mark}</span>
+        <span className="art-arrow">↗</span>
+        <span className="art-footer">CHAUHAN SMIT — {project.year}</span>
+      </div>
+    </a>
+    <div className="project-copy">
+      <div className="project-copy-top"><span>{project.number} / {project.year}</span><span>{project.type}</span></div>
+      <h3>{project.name}</h3><p>{project.description}</p>
+      <div className="project-tags">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
+      <a className="text-link" href={project.href} target="_blank" rel="noreferrer">EXPLORE PROJECT <span>↗</span></a>
+    </div>
+  </article>;
+}
+
+export default function Home() {
+  const [active, setActive] = useState('intro');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [clock, setClock] = useState('');
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const [cursorVisible, setCursorVisible] = useState(false);
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const drag = useRef({ down: false, x: 0, left: 0 });
+
+  useEffect(() => {
+    const updateClock = () => setClock(new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()));
+    updateClock();
+    const timer = window.setInterval(updateClock, 30000);
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = (entry.target as HTMLElement).id;
+        if (id) setActive(id);
+        entry.target.classList.add('in-view');
+      }
+    }), { threshold: 0.2 });
+    document.querySelectorAll('[data-reveal], .chapter').forEach(node => observer.observe(node));
+    const onMove = (event: MouseEvent) => {
+      setPointer({ x: event.clientX, y: event.clientY });
+      setCursorVisible(true);
+    };
+    const onLeave = () => setCursorVisible(false);
+    window.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseleave', onLeave);
+    return () => { window.clearInterval(timer); observer.disconnect(); window.removeEventListener('mousemove', onMove); document.removeEventListener('mouseleave', onLeave); };
+  }, []);
+
+  const goTo = (id: string) => { setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
+  const onDragStart = (event: React.PointerEvent<HTMLDivElement>) => {
+    const el = galleryRef.current;
+    if (!el) return;
+    drag.current = { down: true, x: event.clientX, left: el.scrollLeft };
+    el.classList.add('is-dragging');
+    el.setPointerCapture(event.pointerId);
+  };
+  const onDragMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const el = galleryRef.current;
+    if (!el || !drag.current.down) return;
+    el.scrollLeft = drag.current.left - (event.clientX - drag.current.x);
+  };
+  const onDragEnd = () => { drag.current.down = false; galleryRef.current?.classList.remove('is-dragging'); };
+
+  return <main>
+    <div className="grain" aria-hidden="true" />
+    <div className={'custom-cursor ' + (cursorVisible ? 'cursor-visible' : '')} style={{ transform: 'translate3d(' + (pointer.x - 12) + 'px,' + (pointer.y - 12) + 'px,0)' }} />
+    <header className="site-header">
+      <button className="wordmark" onClick={() => goTo('intro')}>CS<span>®</span></button>
+      <div className="header-status"><i /> OPEN TO INTERNSHIPS & OPPORTUNITIES</div>
+      <div className="header-tools"><span className="local-time">{clock || '— —'}</span><button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'CLOSE −' : 'MENU +'}</button></div>
+    </header>
+
+    <nav className={'menu-panel ' + (menuOpen ? 'menu-open' : '')} aria-hidden={!menuOpen}>
+      <div className="menu-topline"><span>CONTENTS / 2026</span><span>CHOOSE YOUR CHAPTER</span></div>
+      {chapters.map(([id, number, label]) => <button key={id} onClick={() => goTo(id)}><span>{number}</span>{label}<i>↗</i></button>)}
+      <p>CHAUHAN SMIT — DIGITAL PORTFOLIO</p>
+    </nav>
+
+    <aside className="chapter-rail">{chapters.map(([id, number]) => <button key={id} className={active === id ? 'rail-active' : ''} onClick={() => goTo(id)} aria-label={'Go to chapter ' + number}><span>{number}</span></button>)}</aside>
+
+    <section className="hero chapter" id="intro">
+      <div className="hero-meta"><span>INDEPENDENT DEVELOPER / INDIA</span><span>21°07′ N — 73°06′ E</span></div>
+      <div className="hero-stage">
+        <div className="hero-copy">
+          <p className="eyebrow reveal-word">A DIGITAL STORY BY CHAUHAN SMIT</p>
+          <h1><span>BUILDING</span><span className="hero-second">WHAT'S <em>NEXT.</em></span></h1>
+          <div className="hero-bottom"><p>Curiosity in mind.<br />Purpose in every pixel.</p><button className="circle-cta" onClick={() => goTo('about')}>↓</button><span>SCROLL TO EXPLORE<br />THE STORY</span></div>
+        </div>
+        <div className="hero-object" aria-label="Abstract interactive 3D sculpture">
+          <div className="object-halo halo-a" /><div className="object-halo halo-b" />
+          <div className="object-core"><div className="core-face face-a" /><div className="core-face face-b" /><div className="core-glint" /></div>
+          <span className="object-label label-a">IDEAS → INTERFACES</span><span className="object-label label-b">DESIGN / DEVELOP / REPEAT</span>
+          <span className="object-cross">✳</span>
+        </div>
+      </div>
+      <div className="hero-bottomline"><span>PORTFOLIO / 2026—27</span><span>SCROLL OR SELECT A CHAPTER</span><span>01 — 07</span></div>
+      <div className="hero-side-note">MAKING THE DIGITAL FEEL HUMAN</div>
+    </section>
+
+    <div className="marquee marquee-top"><div className="marquee-track"><span>THINK / DESIGN / BUILD <b>✳</b> THINK / DESIGN / BUILD <b>✳</b> THINK / DESIGN / BUILD <b>✳</b> THINK / DESIGN / BUILD <b>✳</b></span></div></div>
+
+    <section className="about chapter section-pad" id="about">
+      <div className="section-top"><span>CHAPTER 02 / THE PERSON</span><span>01 — A LITTLE CONTEXT</span></div>
+      <div className="about-layout">
+        <div className="about-heading" data-reveal><p className="eyebrow">HELLO, I'M SMIT</p><h2>Curious<br />by <em>nature.</em></h2><div className="about-stamp">BARDOLI<br />INDIA <b>✳</b></div></div>
+        <div className="about-copy" data-reveal><p className="about-lead">I’m a web developer and Diploma in Information Technology student who enjoys turning ideas into useful, considered digital experiences.</p><p>My world lives between frontend development, interface design and experimentation. I enjoy understanding how things work, learning new tools and refining the details that make a product feel effortless.</p>
+          <div className="about-facts"><div><span>01 / CURRENTLY</span><b>Diploma in Information Technology</b></div><div><span>02 / FOCUS</span><b>Frontend & Full-stack Development</b></div><div><span>03 / BASED IN</span><b>Bardoli, Gujarat, India</b></div></div>
+        </div>
+      </div>
+      <div className="skills-panel" data-reveal><div className="skills-heading"><span>THE TOOLKIT</span><span>ALWAYS LEARNING ↗</span></div><div className="skill-grid">{skills.map((skill, i) => <div key={skill}><small>0{i + 1}</small><span>{skill}</span><b>↗</b></div>)}</div></div>
+    </section>
+
+    <section className="identity chapter section-pad" id="identity">
+      <div className="section-top"><span>CHAPTER 03 / VISUAL LANGUAGE</span><span>02 — FORM MEETS FEELING</span></div>
+      <div className="identity-intro" data-reveal><p className="eyebrow">BEYOND THE SCREEN</p><h2>Every detail<br />has a <em>feeling.</em></h2><p className="identity-note">A small visual playground inspired by the things I love about design: contrast, texture, rhythm and a little unexpected movement.</p></div>
+      <div className="identity-board">
+        <div className="identity-tile tile-type" data-reveal><span>01 / TYPOGRAPHY</span><strong>Aa</strong><p>LOUD WHEN IT MATTERS.<br />QUIET WHEN IT SHOULD.</p></div>
+        <div className="identity-tile tile-shape" data-reveal><span>02 / FORM STUDY</span><div className="shape-stack"><i /><i /><i /></div><p>FORM / DEPTH / MOVEMENT</p></div>
+        <div className="identity-tile tile-colour" data-reveal><span>03 / PALETTE</span><div className="swatches"><i /><i /><i /><i /></div><p>CHARCOAL · SAGE · WARM LIGHT</p></div>
+      </div>
+    </section>
+
+    <section className="work chapter section-pad" id="work">
+      <div className="section-top"><span>CHAPTER 04 / DIGITAL EXPERIENCES</span><span>03 — SELECTED BUILDS</span></div>
+      <div className="work-heading" data-reveal><div><p className="eyebrow">MADE WITH CURIOSITY</p><h2>Selected<br /><em>work.</em><sup>(03)</sup></h2></div><p>Real projects, independent experiments<br />and ideas brought to life with code.</p></div>
+      <div className="project-gallery" ref={galleryRef} onPointerDown={onDragStart} onPointerMove={onDragMove} onPointerUp={onDragEnd} onPointerCancel={onDragEnd}>
+        {projects.map(project => <ProjectCard key={project.number} project={project} />)}
+      </div>
+      <div className="gallery-hint"><span>DRAG TO EXPLORE</span><span>← SWIPE / DRAG →</span><span>03 PROJECTS</span></div>
+    </section>
+
+    <section className="statement"><div className="statement-orbit" /><p data-reveal>NOT JUST<br />HOW IT <em>WORKS.</em><br />HOW IT <em>FEELS.</em></p><span className="statement-caption">A PRINCIPLE I BRING TO EVERY BUILD — ✳</span></section>
+
+    <section className="social chapter section-pad" id="social">
+      <div className="section-top"><span>CHAPTER 05 / EXPERIMENTS & IDEAS</span><span>04 — THE PLAYGROUND</span></div>
+      <div className="social-layout"><div data-reveal><p className="eyebrow">ALWAYS EXPLORING</p><h2>Keep<br />making<br /><em>noise.</em></h2></div><div className="experiment-stack" data-reveal>
+        <div className="experiment exp-one"><span>VISUAL STUDY / 001</span><strong>MAKE<br />IT<br /><i>MATTER.</i></strong><small>TYPE / COMPOSITION / CONTRAST</small></div>
+        <div className="experiment exp-two"><span>FORM STUDY / 002</span><div className="wire-sphere" /><small>SPACE / LIGHT / DIMENSION</small></div>
+        <div className="experiment exp-three"><span>COLOUR STUDY / 003</span><div className="colour-disc" /><small>MOOD / TONE / ENERGY</small></div>
+      </div></div>
+      <div className="social-footnote">AN OPEN SPACE FOR FUTURE BRAND, SOCIAL, PACKAGING & STREETWEAR EXPLORATIONS.</div>
+    </section>
+
+    <section className="approach chapter section-pad" id="approach">
+      <div className="section-top"><span>CHAPTER 06 / THE PROCESS</span><span>05 — HOW I APPROACH A BUILD</span></div>
+      <div className="approach-layout"><h2 data-reveal>Make it<br /><em>matter.</em></h2><div className="approach-list" data-reveal>
+        <article><span>01</span><div><h3>Understand first</h3><p>Start with the problem, the people and what a successful outcome should feel like.</p></div><b>↗</b></article>
+        <article><span>02</span><div><h3>Design with intent</h3><p>Give every element a reason to exist. Make the experience clear, considered and accessible.</p></div><b>↗</b></article>
+        <article><span>03</span><div><h3>Build & refine</h3><p>Write maintainable code, test the details and keep improving until the experience feels right.</p></div><b>↗</b></article>
+      </div></div>
+    </section>
+
+    <footer className="contact chapter" id="contact">
+      <div className="section-top"><span>CHAPTER 07 / THE NEXT CHAPTER</span><span>06 — LET'S CONNECT</span></div>
+      <div className="contact-content"><p className="eyebrow" data-reveal>HAVE AN IDEA, A ROLE OR AN OPPORTUNITY?</p><h2 data-reveal>LET'S MAKE<br /><em>IT REAL.</em></h2><a className="contact-link" href="https://www.linkedin.com/in/smit-chauhan-812929428" target="_blank" rel="noreferrer">CONNECT WITH ME <span>↗</span></a></div>
+      <div className="availability"><span className="availability-dot" /> OPEN TO INTERNSHIPS & COLLABORATIONS <span>BASED IN INDIA · WORKING EVERYWHERE</span></div>
+      <div className="footer-bottom"><a href="https://www.linkedin.com/in/smit-chauhan-812929428" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="https://github.com/smit2951k" target="_blank" rel="noreferrer">GITHUB ↗</a><span>DESIGNED & BUILT BY CHAUHAN SMIT</span><button onClick={() => goTo('intro')}>BACK TO TOP ↑</button></div>
+    </footer>
+  </main>;
 }
