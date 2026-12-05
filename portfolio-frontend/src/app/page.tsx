@@ -51,7 +51,10 @@ export default function Home() {
     tick();const timer=window.setInterval(tick,30000);
     const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){setActive(e.target.id);e.target.classList.add('seen');}}),{threshold:.25});
     document.querySelectorAll('.chapter').forEach(el=>observer.observe(el));
-    return()=>{window.clearInterval(timer);observer.disconnect();};
+    const progress=document.querySelector('.reading-line span') as HTMLElement | null;
+    const updateProgress=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;const amount=max>0?window.scrollY/max:0;if(progress)progress.style.transform=`scaleX(${amount})`;};
+    window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+    return()=>{window.clearInterval(timer);observer.disconnect();window.removeEventListener('scroll',updateProgress);};
   },[]);
   const go=(id:string)=>{setMenuOpen(false);document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
   const startDrag=(e:React.PointerEvent<HTMLDivElement>)=>{const el=e.currentTarget;drag.current={down:true,x:e.clientX,left:el.scrollLeft};el.classList.add('dragging');el.setPointerCapture(e.pointerId);};
@@ -61,7 +64,7 @@ export default function Home() {
 
   return <main>
     <a className="skip" href="#about">SKIP TO CONTENT</a>
-    <div className="reading-line" aria-hidden="true"><span style={{transformOrigin:'left',transform:'scaleX(0)'}}/></div>
+    <div className="reading-line" aria-hidden="true"><span/></div>
     <header className="topbar"><button className="brand" onClick={()=>go('intro')}>CS<span>®</span></button><span className="availability"><i/> OPEN TO INTERNSHIPS & OPPORTUNITIES</span><div className="top-actions"><time>{clock||'--:--'} IST</time><button onClick={()=>setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>{menuOpen?'CLOSE −':'MENU +'}</button></div></header>
     <nav className={'overlay-menu '+(menuOpen?'open':'')} aria-hidden={!menuOpen}><div className="menu-label"><span>CONTENTS / 2026</span><span>CHOOSE A CHAPTER</span></div>{chapters.map(([id,n,label])=><button key={id} onClick={()=>go(id)}><small>{n}</small>{label}<span>↗</span></button>)}<p>CHAUHAN SMIT — PORTFOLIO</p></nav>
     <aside className="chapter-nav" aria-label="Portfolio chapters">{chapters.map(([id,n])=><button key={id} onClick={()=>go(id)} className={active===id?'active':''} aria-label={'Go to chapter '+n}><span>{n}</span></button>)}</aside>
