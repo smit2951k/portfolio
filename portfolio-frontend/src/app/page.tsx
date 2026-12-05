@@ -42,6 +42,8 @@ export default function Home() {
   const [clock, setClock] = useState('');
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
   const [cursorVisible, setCursorVisible] = useState(false);
+  const [cursorHover, setCursorHover] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const galleryRef = useRef<HTMLDivElement>(null);
   const drag = useRef({ down: false, x: 0, left: 0 });
 
@@ -62,12 +64,49 @@ export default function Home() {
       setCursorVisible(true);
     };
     const onLeave = () => setCursorVisible(false);
-    window.addEventListener('mousemove', onMove);
+    const onScroll = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0);
+    };
+    const onPointerOver = (event: PointerEvent) => setCursorHover(Boolean((event.target as HTMLElement | null)?.closest('a, button')));
+    const onPointerOut = (event: PointerEvent) => {
+      if (!(event.relatedTarget as HTMLElement | null)?.closest('a, button')) setCursorHover(false);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('pointerover', onPointerOver);
+    window.addEventListener('pointerout', onPointerOut);
     document.addEventListener('mouseleave', onLeave);
-    return () => { window.clearInterval(timer); observer.disconnect(); window.removeEventListener('mousemove', onMove); document.removeEventListener('mouseleave', onLeave); };
+    return () => {
+      window.clearInterval(timer); observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('pointerover', onPointerOver);
+      window.removeEventListener('pointerout', onPointerOut);
+      document.removeEventListener('mouseleave', onLeave);
+    };
   }, []);
 
-  const goTo = (id: string) => { setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
+  const goTo = (id: string) => { setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  const tiltObject = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    event.currentTarget.style.setProperty('--tilt-x', (y * -13).toFixed(2) + 'deg');
+    event.currentTarget.style.setProperty('--tilt-y', (x * 17).toFixed(2) + 'deg');
+  };
+  const resetTilt = (event: React.PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.style.setProperty('--tilt-x', '0deg');
+    event.currentTarget.style.setProperty('--tilt-y', '0deg');
+  };
+  const magneticMove = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--mag-x', ((event.clientX - rect.left - rect.width / 2) * .18).toFixed(1) + 'px');
+    event.currentTarget.style.setProperty('--mag-y', ((event.clientY - rect.top - rect.height / 2) * .18).toFixed(1) + 'px');
+  };
   const onDragStart = (event: React.PointerEvent<HTMLDivElement>) => {
     const el = galleryRef.current;
     if (!el) return;
@@ -83,15 +122,17 @@ export default function Home() {
   const onDragEnd = () => { drag.current.down = false; galleryRef.current?.classList.remove('is-dragging'); };
 
   return <main>
+    <a className="skip-link" href="#about">SKIP TO CONTENT</a>
+    <div className="scroll-progress" aria-hidden="true"><span style={{ width: scrollProgress + '%' }} /></div>
     <div className="grain" aria-hidden="true" />
-    <div className={'custom-cursor ' + (cursorVisible ? 'cursor-visible' : '')} style={{ transform: 'translate3d(' + (pointer.x - 12) + 'px,' + (pointer.y - 12) + 'px,0)' }} />
+    <div className={'custom-cursor ' + (cursorVisible ? 'cursor-visible' : '') + (cursorHover ? ' cursor-hover' : '')} style={{ transform: 'translate3d(' + (pointer.x - 12) + 'px,' + (pointer.y - 12) + 'px,0)' }} />
     <header className="site-header">
       <button className="wordmark" onClick={() => goTo('intro')}>CS<span>®</span></button>
       <div className="header-status"><i /> OPEN TO INTERNSHIPS & OPPORTUNITIES</div>
-      <div className="header-tools"><span className="local-time">{clock || '— —'}</span><button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'CLOSE −' : 'MENU +'}</button></div>
+      <div className="header-tools"><span className="local-time">{clock || '— —'}</span><button className="menu-toggle" aria-expanded={menuOpen} aria-controls="chapter-menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'CLOSE −' : 'MENU +'}</button></div>
     </header>
 
-    <nav className={'menu-panel ' + (menuOpen ? 'menu-open' : '')} aria-hidden={!menuOpen}>
+    <nav id="chapter-menu" className={'menu-panel ' + (menuOpen ? 'menu-open' : '')} aria-hidden={!menuOpen}>
       <div className="menu-topline"><span>CONTENTS / 2026</span><span>CHOOSE YOUR CHAPTER</span></div>
       {chapters.map(([id, number, label]) => <button key={id} onClick={() => goTo(id)}><span>{number}</span>{label}<i>↗</i></button>)}
       <p>CHAUHAN SMIT — DIGITAL PORTFOLIO</p>
@@ -105,16 +146,16 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow reveal-word">A DIGITAL STORY BY CHAUHAN SMIT</p>
           <h1><span>BUILDING</span><span className="hero-second">WHAT'S <em>NEXT.</em></span></h1>
-          <div className="hero-bottom"><p>Curiosity in mind.<br />Purpose in every pixel.</p><button className="circle-cta" onClick={() => goTo('about')}>↓</button><span>SCROLL TO EXPLORE<br />THE STORY</span></div>
+          <div className="hero-bottom"><p>Curiosity in mind.<br />Purpose in every pixel.</p><button className="circle-cta" onClick={() => goTo('about')} onPointerMove={magneticMove} onPointerLeave={(event) => { event.currentTarget.style.setProperty('--mag-x', '0px'); event.currentTarget.style.setProperty('--mag-y', '0px'); }} aria-label="Scroll to about section">↓</button><span>SCROLL TO EXPLORE<br />THE STORY</span></div>
         </div>
-        <div className="hero-object" aria-label="Abstract interactive 3D sculpture">
+        <div className="hero-object" role="img" aria-label="Abstract sage-green 3D sculpture" onPointerMove={tiltObject} onPointerLeave={resetTilt}>
           <div className="object-halo halo-a" /><div className="object-halo halo-b" />
           <div className="object-core"><div className="core-face face-a" /><div className="core-face face-b" /><div className="core-glint" /></div>
           <span className="object-label label-a">IDEAS → INTERFACES</span><span className="object-label label-b">DESIGN / DEVELOP / REPEAT</span>
           <span className="object-cross">✳</span>
         </div>
       </div>
-      <div className="hero-bottomline"><span>PORTFOLIO / 2026—27</span><span>SCROLL OR SELECT A CHAPTER</span><span>01 — 07</span></div>
+      <div className="hero-bottomline"><span>PORTFOLIO / 2026—27</span><span>SCROLL OR SELECT A CHAPTER</span><span>01 — 08</span></div>
       <div className="hero-side-note">MAKING THE DIGITAL FEEL HUMAN</div>
     </section>
 
