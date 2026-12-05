@@ -101,3 +101,16 @@ html,body{background:#11140f;color:#eceee5}
 @media(hover:hover){.contact-cta,.under-link,.footer-links a{transition:color .25s,border-color .25s,transform .25s}.contact-cta:hover,.under-link:hover{color:#c6d4bb;transform:translateY(-3px)}}
 @media(max-width:650px){.motion-marquee{padding:13px 0}.motion-marquee-track span{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.motion-marquee-track{animation:none}.motion-marquee-track span:nth-child(2){display:none}}
+
+
+/* CASE STUDY DISCLOSURES */
+.case-study{margin:22px 0 24px;border-top:1px solid #ffffff30;border-bottom:1px solid #ffffff30}
+.case-study summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;padding:14px 0;font:8px var(--mono);letter-spacing:.12em;color:#c2cbb9}
+.case-study summary::-webkit-details-marker{display:none}
+.case-study summary span{font-size:16px;transition:transform .25s}
+.case-study[open] summary span{transform:rotate(45deg)}
+.case-study>div{padding:4px 0 16px;animation:case-open .35s ease both}
+.case-study small{font:8px var(--mono);letter-spacing:.12em;color:#a5b49a}
+.case-study>div p{margin:7px 0 16px;color:#b6bcaf;font-size:12px;line-height:1.75}
+@keyframes case-open{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.case-study>div{animation:none}}
