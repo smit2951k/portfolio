@@ -36,7 +36,7 @@ function ProjectSlide({p}:{p:typeof projects[number]}) {
       <ul>{p.stack.map(x=><li key={x}>{x}</li>)}</ul>
       <a className="under-link" href={p.href} target="_blank" rel="noreferrer">VIEW LIVE PROJECT <span>↗</span></a>
     </div>
-  </article>;
+  </motion.article>;
 }
 
 export default function Home() {
@@ -56,7 +56,7 @@ export default function Home() {
     tick();const timer=window.setInterval(tick,30000);
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let lenis:Lenis|undefined;
-    let raf:(time:number)=>void;
+    let raf:((time:number)=>void)|undefined;
     if(!reduced){
       lenis=new Lenis({lerp:0.085,smoothWheel:true, wheelMultiplier:0.9});
       lenis.on('scroll',ScrollTrigger.update);
