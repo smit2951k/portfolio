@@ -10,8 +10,9 @@ const projects = [
 
 const skills = ['JavaScript', 'React', 'Next.js', 'HTML & CSS', 'Python', 'Java', 'SQL', 'Git', 'Tailwind CSS'];
 const chapters = [
-  ['intro', '01', 'The beginning'], ['about', '02', 'The person'], ['identity', '03', 'Visual language'],
-  ['work', '04', 'Digital experiences'], ['social', '05', 'Experiments'], ['approach', '06', 'The process'], ['contact', '07', 'The next chapter'],
+  ['intro', '01', 'The beginning'], ['logos', '02', 'Logos & marks'], ['branding', '03', 'Branding'],
+  ['work', '04', 'Web design'], ['social', '05', 'Social media'], ['packaging', '06', 'Packaging'],
+  ['streetwear', '07', 'Streetwear'], ['contact', '08', 'Contact'],
 ];
 
 function ProjectCard({ project }: { project: typeof projects[number] }) {
@@ -119,7 +120,7 @@ export default function Home() {
 
     <div className="marquee marquee-top"><div className="marquee-track"><span>THINK / DESIGN / BUILD <b>✳</b> THINK / DESIGN / BUILD <b>✳</b> THINK / DESIGN / BUILD <b>✳</b> THINK / DESIGN / BUILD <b>✳</b></span></div></div>
 
-    <section className="about chapter section-pad" id="about">
+    <section className="about section-pad" id="about">
       <div className="section-top"><span>CHAPTER 02 / THE PERSON</span><span>01 — A LITTLE CONTEXT</span></div>
       <div className="about-layout">
         <div className="about-heading" data-reveal><p className="eyebrow">HELLO, I'M SMIT</p><h2>Curious<br />by <em>nature.</em></h2><div className="about-stamp">BARDOLI<br />INDIA <b>✳</b></div></div>
@@ -130,8 +131,8 @@ export default function Home() {
       <div className="skills-panel" data-reveal><div className="skills-heading"><span>THE TOOLKIT</span><span>ALWAYS LEARNING ↗</span></div><div className="skill-grid">{skills.map((skill, i) => <div key={skill}><small>0{i + 1}</small><span>{skill}</span><b>↗</b></div>)}</div></div>
     </section>
 
-    <section className="identity chapter section-pad" id="identity">
-      <div className="section-top"><span>CHAPTER 03 / VISUAL LANGUAGE</span><span>02 — FORM MEETS FEELING</span></div>
+    <section className="identity chapter section-pad" id="logos">
+      <div className="section-top"><span>CHAPTER 02 / LOGOS & MARKS</span><span>02 — FORM MEETS FEELING</span></div>
       <div className="identity-intro" data-reveal><p className="eyebrow">BEYOND THE SCREEN</p><h2>Every detail<br />has a <em>feeling.</em></h2><p className="identity-note">A small visual playground inspired by the things I love about design: contrast, texture, rhythm and a little unexpected movement.</p></div>
       <div className="identity-board">
         <div className="identity-tile tile-type" data-reveal><span>01 / TYPOGRAPHY</span><strong>Aa</strong><p>LOUD WHEN IT MATTERS.<br />QUIET WHEN IT SHOULD.</p></div>
@@ -140,8 +141,17 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="work chapter section-pad" id="work">
-      <div className="section-top"><span>CHAPTER 04 / DIGITAL EXPERIENCES</span><span>03 — SELECTED BUILDS</span></div>
+
+    <section className="branding chapter section-pad" id="branding">
+      <div className="section-top"><span>CHAPTER 03 / BRANDING</span><span>03 — BUILDING A WORLD</span></div>
+      <div className="branding-head" data-reveal><p className="eyebrow">IDENTITY IS MORE THAN A LOGO</p><h2>A feeling<br />you can <em>recognise.</em></h2><p>From a visual mark to the smallest interface detail, a strong identity creates one clear and memorable world.</p></div>
+      <div className="brand-system">
+        <div className="brand-panel brand-dark" data-reveal><span>01 / THE FOUNDATION</span><strong>CS<span>®</span></strong><small>CHAUHAN SMIT — DIGITAL CRAFT</small></div>
+        <div className="brand-panel brand-light" data-reveal><span>02 / THE PRINCIPLE</span><strong>LESS,<br /><i>BUT BETTER.</i></strong><small>CLARITY / CONSISTENCY / CHARACTER</small></div>
+      </div>
+    </section>
+\n    <section className="work chapter section-pad" id="work">
+      <div className="section-top"><span>CHAPTER 04 / WEB DESIGN</span><span>03 — SELECTED BUILDS</span></div>
       <div className="work-heading" data-reveal><div><p className="eyebrow">MADE WITH CURIOSITY</p><h2>Selected<br /><em>work.</em><sup>(03)</sup></h2></div><p>Real projects, independent experiments<br />and ideas brought to life with code.</p></div>
       <div className="project-gallery" ref={galleryRef} onPointerDown={onDragStart} onPointerMove={onDragMove} onPointerUp={onDragEnd} onPointerCancel={onDragEnd}>
         {projects.map(project => <ProjectCard key={project.number} project={project} />)}
@@ -152,7 +162,7 @@ export default function Home() {
     <section className="statement"><div className="statement-orbit" /><p data-reveal>NOT JUST<br />HOW IT <em>WORKS.</em><br />HOW IT <em>FEELS.</em></p><span className="statement-caption">A PRINCIPLE I BRING TO EVERY BUILD — ✳</span></section>
 
     <section className="social chapter section-pad" id="social">
-      <div className="section-top"><span>CHAPTER 05 / EXPERIMENTS & IDEAS</span><span>04 — THE PLAYGROUND</span></div>
+      <div className="section-top"><span>CHAPTER 05 / SOCIAL MEDIA</span><span>04 — THE PLAYGROUND</span></div>
       <div className="social-layout"><div data-reveal><p className="eyebrow">ALWAYS EXPLORING</p><h2>Keep<br />making<br /><em>noise.</em></h2></div><div className="experiment-stack" data-reveal>
         <div className="experiment exp-one"><span>VISUAL STUDY / 001</span><strong>MAKE<br />IT<br /><i>MATTER.</i></strong><small>TYPE / COMPOSITION / CONTRAST</small></div>
         <div className="experiment exp-two"><span>FORM STUDY / 002</span><div className="wire-sphere" /><small>SPACE / LIGHT / DIMENSION</small></div>
@@ -161,8 +171,19 @@ export default function Home() {
       <div className="social-footnote">AN OPEN SPACE FOR FUTURE BRAND, SOCIAL, PACKAGING & STREETWEAR EXPLORATIONS.</div>
     </section>
 
-    <section className="approach chapter section-pad" id="approach">
-      <div className="section-top"><span>CHAPTER 06 / THE PROCESS</span><span>05 — HOW I APPROACH A BUILD</span></div>
+
+    <section className="packaging chapter section-pad" id="packaging">
+      <div className="section-top"><span>CHAPTER 06 / PACKAGING</span><span>06 — OBJECT & EXPERIENCE</span></div>
+      <div className="packaging-layout"><div data-reveal><p className="eyebrow">DESIGN THAT LIVES OFF-SCREEN</p><h2>Made to<br /><em>be felt.</em></h2><p className="packaging-copy">A concept study in shape, material and the moment a digital idea becomes something tangible.</p></div><div className="package-scene" data-reveal><div className="package-box"><i /><span>FORM<br />FOLLOWS<br />FEELING</span></div><div className="package-cylinder" /><small>PACKAGING STUDY / 001</small></div></div>
+    </section>
+
+    <section className="streetwear chapter section-pad" id="streetwear">
+      <div className="section-top"><span>CHAPTER 07 / STREETWEAR</span><span>07 — EXPRESSION IN MOTION</span></div>
+      <div className="streetwear-layout"><div className="streetwear-poster" data-reveal><span>STREET CULTURE / VISUAL STUDY</span><strong>MOVE<br />WITH<br /><i>INTENT.</i></strong><small>CHAUHAN SMIT — EXPERIMENTAL SERIES</small><div className="poster-ring" /></div><div className="streetwear-copy" data-reveal><p className="eyebrow">A DIFFERENT KIND OF CANVAS</p><h2>Wear your<br /><em>point of view.</em></h2><p>Exploring bold typography, graphic placement and visual attitude through an independent streetwear-inspired direction.</p></div></div>
+    </section>
+
+    <section className="approach section-pad" id="approach">
+      <div className="section-top"><span>A NOTE ON MY PROCESS</span><span>05 — HOW I APPROACH A BUILD</span></div>
       <div className="approach-layout"><h2 data-reveal>Make it<br /><em>matter.</em></h2><div className="approach-list" data-reveal>
         <article><span>01</span><div><h3>Understand first</h3><p>Start with the problem, the people and what a successful outcome should feel like.</p></div><b>↗</b></article>
         <article><span>02</span><div><h3>Design with intent</h3><p>Give every element a reason to exist. Make the experience clear, considered and accessible.</p></div><b>↗</b></article>
@@ -171,7 +192,7 @@ export default function Home() {
     </section>
 
     <footer className="contact chapter" id="contact">
-      <div className="section-top"><span>CHAPTER 07 / THE NEXT CHAPTER</span><span>06 — LET'S CONNECT</span></div>
+      <div className="section-top"><span>CHAPTER 08 / CONTACT</span><span>06 — LET'S CONNECT</span></div>
       <div className="contact-content"><p className="eyebrow" data-reveal>HAVE AN IDEA, A ROLE OR AN OPPORTUNITY?</p><h2 data-reveal>LET'S MAKE<br /><em>IT REAL.</em></h2><a className="contact-link" href="https://www.linkedin.com/in/smit-chauhan-812929428" target="_blank" rel="noreferrer">CONNECT WITH ME <span>↗</span></a></div>
       <div className="availability"><span className="availability-dot" /> OPEN TO INTERNSHIPS & COLLABORATIONS <span>BASED IN INDIA · WORKING EVERYWHERE</span></div>
       <div className="footer-bottom"><a href="https://www.linkedin.com/in/smit-chauhan-812929428" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="https://github.com/smit2951k" target="_blank" rel="noreferrer">GITHUB ↗</a><span>DESIGNED & BUILT BY CHAUHAN SMIT</span><button onClick={() => goTo('intro')}>BACK TO TOP ↑</button></div>
